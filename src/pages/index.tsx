@@ -1,11 +1,16 @@
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
+import { track } from "@vercel/analytics";
 import HeroMeshGlow from "@/components/HeroMeshGlow";
 
 const siteUrl = "https://www.fitstats.es";
 const playStoreUrl =
   "https://play.google.com/store/apps/details?id=com.MCBsoftware.fitStats&utm_source=fitstats_es&utm_medium=landing&utm_campaign=public_launch";
+
+function trackGooglePlayClick(location: "header" | "hero" | "footer") {
+  track("google_play_click", { locale: "es", location });
+}
 const googleGroupUrl = "https://groups.google.com/g/fitstats-testing";
 
 const pillars = [
@@ -75,7 +80,7 @@ export default function SpanishLanding() {
               <a href="#features" className="hover:text-emerald-200">Funciones</a>
               <Link href="/privacy/" className="hover:text-emerald-200">Privacidad</Link>
               <Link href="/en/" hrefLang="en" className="rounded-lg border border-white/15 px-3 py-2 hover:border-emerald-400/50 hover:text-emerald-200" aria-label="View FitStats in English">EN</Link>
-              <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-emerald-400 px-4 py-2 font-bold text-[#07110d] transition hover:bg-emerald-300">Descargar</a>
+              <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGooglePlayClick("header")} className="rounded-lg bg-emerald-400 px-4 py-2 font-bold text-[#07110d] transition hover:bg-emerald-300">Descargar</a>
             </div>
           </nav>
 
@@ -87,7 +92,7 @@ export default function SpanishLanding() {
                 <h1 className="max-w-4xl text-4xl font-black leading-tight tracking-tight text-white sm:text-6xl">Todo tu progreso. No solo tus entrenamientos.</h1>
                 <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">Registra tu cuerpo y tus entrenamientos en un mismo lugar para entender si realmente estás progresando.</p>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                  <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-emerald-400 px-6 py-3 text-center font-bold text-[#07110d] transition hover:bg-emerald-300">Descargar en Google Play</a>
+                  <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGooglePlayClick("hero")} className="rounded-lg bg-emerald-400 px-6 py-3 text-center font-bold text-[#07110d] transition hover:bg-emerald-300">Descargar en Google Play</a>
                   <a href="#features" className="rounded-lg border border-emerald-400/40 px-6 py-3 text-center font-bold text-emerald-200 transition hover:border-emerald-300 hover:bg-emerald-400/10">Ver funciones</a>
                 </div>
               </div>
@@ -175,7 +180,7 @@ export default function SpanishLanding() {
               <h2 className="text-3xl font-black text-white">Descarga FitStats en Google Play</h2>
               <p className="mt-3 max-w-2xl leading-8 text-slate-300">Empieza a registrar tu cuerpo, actividad y progreso en entrenamientos de fuerza desde una sola app Android.</p>
             </div>
-            <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-emerald-400 px-6 py-3 text-center font-bold text-[#07110d] transition hover:bg-emerald-300">Descargar en Google Play</a>
+            <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGooglePlayClick("footer")} className="rounded-lg bg-emerald-400 px-6 py-3 text-center font-bold text-[#07110d] transition hover:bg-emerald-300">Descargar en Google Play</a>
           </section>
 
           <section className="border-t border-emerald-400/20 py-10 text-sm text-slate-300" data-reveal>
@@ -197,7 +202,7 @@ export default function SpanishLanding() {
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="font-bold text-white">Fit<span className="text-emerald-300">Stats</span></p>
               <nav className="flex flex-wrap gap-x-5 gap-y-3">
-                <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-200">Google Play</a>
+                <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGooglePlayClick("footer")} className="hover:text-emerald-200">Google Play</a>
                 <Link href="/privacy/" className="hover:text-emerald-200">Privacidad</Link>
                 <Link href="/delete-data/" className="hover:text-emerald-200">Eliminar datos</Link>
                 <a href="mailto:fitstats.support@gmail.com" className="hover:text-emerald-200">Soporte</a>
