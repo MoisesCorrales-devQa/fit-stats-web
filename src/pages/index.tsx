@@ -1,15 +1,15 @@
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
-import { track } from "@vercel/analytics";
+import { trackGooglePlayClick as logGooglePlayClick } from "@/lib/firebaseAnalytics";
 import HeroMeshGlow from "@/components/HeroMeshGlow";
 
 const siteUrl = "https://www.fitstats.es";
 const playStoreUrl =
   "https://play.google.com/store/apps/details?id=com.MCBsoftware.fitStats&utm_source=fitstats_es&utm_medium=landing&utm_campaign=public_launch";
 
-function trackGooglePlayClick(location: "header" | "hero" | "footer") {
-  track("google_play_click", { locale: "es", location });
+function trackGooglePlayClick(location: "header" | "hero" | "download_section" | "footer") {
+  logGooglePlayClick("es", location);
 }
 const googleGroupUrl = "https://groups.google.com/g/fitstats-testing";
 
@@ -180,7 +180,7 @@ export default function SpanishLanding() {
               <h2 className="text-3xl font-black text-white">Descarga FitStats en Google Play</h2>
               <p className="mt-3 max-w-2xl leading-8 text-slate-300">Empieza a registrar tu cuerpo, actividad y progreso en entrenamientos de fuerza desde una sola app Android.</p>
             </div>
-            <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGooglePlayClick("footer")} className="rounded-lg bg-emerald-400 px-6 py-3 text-center font-bold text-[#07110d] transition hover:bg-emerald-300">Descargar en Google Play</a>
+            <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGooglePlayClick("download_section")} className="rounded-lg bg-emerald-400 px-6 py-3 text-center font-bold text-[#07110d] transition hover:bg-emerald-300">Descargar en Google Play</a>
           </section>
 
           <section className="border-t border-emerald-400/20 py-10 text-sm text-slate-300" data-reveal>
