@@ -145,7 +145,7 @@ export default function PrivacyPolicy() {
                   revocarse desde los ajustes del sistema.
                 </p>
                 <p>
-                  Algunos servicios externos, como Google Play, pueden tratar
+                  Algunos servicios externos, como Google Play o la App Store de Apple, pueden tratar
                   los datos técnicos necesarios para distribuir la aplicación o
                   gestionar servicios asociados. Consulta sus propias políticas
                   para conocer ese tratamiento.

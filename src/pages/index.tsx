@@ -1,15 +1,23 @@
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
-import { trackGooglePlayClick as logGooglePlayClick } from "@/lib/firebaseAnalytics";
+import { trackAppStoreClick as logAppStoreClick, trackGooglePlayClick as logGooglePlayClick } from "@/lib/firebaseAnalytics";
 import HeroMeshGlow from "@/components/HeroMeshGlow";
 
 const siteUrl = "https://www.fitstats.es";
 const playStoreUrl =
   "https://play.google.com/store/apps/details?id=com.MCBsoftware.fitStats&utm_source=fitstats_es&utm_medium=landing&utm_campaign=public_launch";
 
-function trackGooglePlayClick(location: "header" | "hero" | "download_section" | "footer") {
+const appStoreUrl = "https://apps.apple.com/es/app/id6817368286";
+
+type StoreLinkLocation = "hero" | "download_section" | "footer";
+
+function trackGooglePlayClick(location: StoreLinkLocation) {
   logGooglePlayClick("es", location);
+}
+
+function trackAppStoreClick(location: StoreLinkLocation) {
+  logAppStoreClick("es", location);
 }
 const googleGroupUrl = "https://groups.google.com/g/fitstats-testing";
 
@@ -38,7 +46,7 @@ export default function SpanishLanding() {
     <>
       <Head>
         <title>FitStats | Sigue tu cuerpo y tu progreso de fuerza</title>
-        <meta name="description" content="FitStats es una app Android para seguir peso, medidas corporales, composición corporal, pasos y rendimiento en entrenamientos de fuerza." />
+        <meta name="description" content="FitStats es una app para Android e iPhone para seguir peso, medidas corporales, composición corporal, pasos y rendimiento en entrenamientos de fuerza." />
         <link rel="canonical" href={`${siteUrl}/`} />
         <link rel="alternate" hrefLang="es" href={`${siteUrl}/`} />
         <link rel="alternate" hrefLang="en" href={`${siteUrl}/en/`} />
@@ -46,7 +54,7 @@ export default function SpanishLanding() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${siteUrl}/`} />
         <meta property="og:title" content="FitStats | Más que un registro de entrenamientos" />
-        <meta property="og:description" content="Sigue cómo cambia tu cuerpo y cómo evoluciona tu rendimiento de fuerza desde una sola app Android." />
+        <meta property="og:description" content="Sigue cómo cambia tu cuerpo y cómo evoluciona tu rendimiento de fuerza desde una sola app, en Android e iPhone." />
         <meta property="og:image" content={`${siteUrl}/images/banner_mejorado.png`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="FitStats | Más que un registro de entrenamientos" />
@@ -59,10 +67,10 @@ export default function SpanishLanding() {
               "@context": "https://schema.org",
               "@type": "MobileApplication",
               name: "FitStats",
-              operatingSystem: "Android",
+              operatingSystem: "Android, iOS",
               applicationCategory: "HealthApplication",
-              description: "App Android para seguir cambios corporales, actividad y rendimiento en entrenamientos de fuerza.",
-              installUrl: playStoreUrl,
+              description: "App para Android e iPhone para seguir cambios corporales, actividad y rendimiento en entrenamientos de fuerza.",
+              installUrl: [playStoreUrl, appStoreUrl],
               url: `${siteUrl}/`,
             }),
           }}
@@ -80,7 +88,7 @@ export default function SpanishLanding() {
               <a href="#features" className="hover:text-emerald-200">Funciones</a>
               <Link href="/privacy/" className="hover:text-emerald-200">Privacidad</Link>
               <Link href="/en/" hrefLang="en" className="rounded-lg border border-white/15 px-3 py-2 hover:border-emerald-400/50 hover:text-emerald-200" aria-label="View FitStats in English">EN</Link>
-              <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGooglePlayClick("header")} className="rounded-lg bg-emerald-400 px-4 py-2 font-bold text-[#07110d] transition hover:bg-emerald-300">Descargar</a>
+              <a href="#download" className="rounded-lg bg-emerald-400 px-4 py-2 font-bold text-[#07110d] transition hover:bg-emerald-300">Descargar</a>
             </div>
           </nav>
 
@@ -88,11 +96,12 @@ export default function SpanishLanding() {
             <div className="hero-glow pointer-events-none absolute -right-32 top-0 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" />
             <div className="hero-grid relative grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:items-center">
               <div className="hero-copy">
-                <p className="mb-5 inline-flex rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-200">Disponible para Android en Google Play</p>
+                <p className="mb-5 inline-flex rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-200">Disponible en Google Play y en la App Store</p>
                 <h1 className="max-w-4xl text-4xl font-black leading-tight tracking-tight text-white sm:text-6xl">Todo tu progreso. No solo tus entrenamientos.</h1>
                 <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">Registra tu cuerpo y tus entrenamientos en un mismo lugar para entender si realmente estás progresando.</p>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                   <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGooglePlayClick("hero")} className="rounded-lg bg-emerald-400 px-6 py-3 text-center font-bold text-[#07110d] transition hover:bg-emerald-300">Descargar en Google Play</a>
+                  <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackAppStoreClick("hero")} className="rounded-lg bg-emerald-400 px-6 py-3 text-center font-bold text-[#07110d] transition hover:bg-emerald-300">Descargar en la App Store</a>
                   <a href="#features" className="rounded-lg border border-emerald-400/40 px-6 py-3 text-center font-bold text-emerald-200 transition hover:border-emerald-300 hover:bg-emerald-400/10">Ver funciones</a>
                 </div>
               </div>
@@ -167,7 +176,7 @@ export default function SpanishLanding() {
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-300">Privacidad y control</p>
               <h2 className="mt-4 text-3xl font-black text-white">Tus registros siguen siendo tuyos</h2>
-              <p className="mt-4 max-w-3xl leading-8 text-slate-300">Los registros principales de progreso se almacenan principalmente en tu dispositivo. El acceso a Health Connect para consultar pasos es opcional, y algunos servicios externos pueden tratar los datos técnicos necesarios para distribuir o prestar soporte a la app.</p>
+              <p className="mt-4 max-w-3xl leading-8 text-slate-300">Los registros principales de progreso se almacenan principalmente en tu dispositivo. En Android, el acceso a Health Connect para consultar pasos es opcional, y algunos servicios externos pueden tratar los datos técnicos necesarios para distribuir o prestar soporte a la app.</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
               <Link href="/privacy/" className="rounded-lg border border-emerald-400/40 px-5 py-3 text-center font-bold text-emerald-200 hover:bg-emerald-400/10">Política de privacidad</Link>
@@ -175,17 +184,20 @@ export default function SpanishLanding() {
             </div>
           </section>
 
-          <section className="grid gap-6 border-t border-emerald-400/20 py-12 lg:grid-cols-[1fr_auto] lg:items-center" data-reveal>
+          <section id="download" className="grid gap-6 border-t border-emerald-400/20 py-12 lg:grid-cols-[1fr_auto] lg:items-center" data-reveal>
             <div>
-              <h2 className="text-3xl font-black text-white">Descarga FitStats en Google Play</h2>
-              <p className="mt-3 max-w-2xl leading-8 text-slate-300">Empieza a registrar tu cuerpo, actividad y progreso en entrenamientos de fuerza desde una sola app Android.</p>
+              <h2 className="text-3xl font-black text-white">Descarga FitStats en Google Play o en la App Store</h2>
+              <p className="mt-3 max-w-2xl leading-8 text-slate-300">Empieza a registrar tu cuerpo, actividad y progreso en entrenamientos de fuerza desde una sola app, en Android o en iPhone.</p>
             </div>
-            <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGooglePlayClick("download_section")} className="rounded-lg bg-emerald-400 px-6 py-3 text-center font-bold text-[#07110d] transition hover:bg-emerald-300">Descargar en Google Play</a>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGooglePlayClick("download_section")} className="rounded-lg bg-emerald-400 px-6 py-3 text-center font-bold text-[#07110d] transition hover:bg-emerald-300">Descargar en Google Play</a>
+              <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackAppStoreClick("download_section")} className="rounded-lg bg-emerald-400 px-6 py-3 text-center font-bold text-[#07110d] transition hover:bg-emerald-300">Descargar en la App Store</a>
+            </div>
           </section>
 
           <section className="border-t border-emerald-400/20 py-10 text-sm text-slate-300" data-reveal>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              <p><strong className="text-white">Android:</strong> disponible en Google Play.</p>
+              <p><strong className="text-white">Android e iPhone:</strong> disponible en Google Play y en la App Store.</p>
               <p><strong className="text-white">Enfoque local:</strong> los registros principales permanecen sobre todo en tu dispositivo.</p>
               <p><strong className="text-white">Sin red social:</strong> céntrate en tu propio progreso.</p>
               <p><strong className="text-white">Portabilidad:</strong> exporta los datos para utilizarlos como quieras.</p>
@@ -203,6 +215,7 @@ export default function SpanishLanding() {
               <p className="font-bold text-white">Fit<span className="text-emerald-300">Stats</span></p>
               <nav className="flex flex-wrap gap-x-5 gap-y-3">
                 <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGooglePlayClick("footer")} className="hover:text-emerald-200">Google Play</a>
+                <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackAppStoreClick("footer")} className="hover:text-emerald-200">App Store</a>
                 <Link href="/privacy/" className="hover:text-emerald-200">Privacidad</Link>
                 <Link href="/delete-data/" className="hover:text-emerald-200">Eliminar datos</Link>
                 <a href="mailto:fitstats.support@gmail.com" className="hover:text-emerald-200">Soporte</a>
