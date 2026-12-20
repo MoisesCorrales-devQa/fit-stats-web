@@ -16,7 +16,7 @@ export default function EnglishPrivacyPolicy() {
     <>
       <Head>
         <title>Privacy Policy | FitStats</title>
-        <meta name="description" content="Privacy policy for the FitStats Android application." />
+        <meta name="description" content="Privacy policy for the FitStats app on Android and iOS." />
         <link rel="canonical" href="https://www.fitstats.es/en/privacy/" />
         <link rel="alternate" hrefLang="es" href="https://www.fitstats.es/privacy/" />
         <link rel="alternate" hrefLang="en" href="https://www.fitstats.es/en/privacy/" />
@@ -56,7 +56,7 @@ export default function EnglishPrivacyPolicy() {
               <h2 className="mb-4 text-2xl font-semibold text-emerald-300">Storage, activity and external services</h2>
               <div className="space-y-4 leading-8 text-slate-300">
                 <p>FitStats records are stored primarily on the user&apos;s device. Health Connect access is optional and is used for steps when the user grants the relevant permissions.</p>
-                <p>External services such as Google Play may process technical data needed to distribute the app, validate purchases or provide associated services. Their own privacy policies apply to that processing.</p>
+                <p>External services such as Google Play or Apple&apos;s App Store may process technical data needed to distribute the app, validate purchases or provide associated services. Their own privacy policies apply to that processing.</p>
               </div>
             </article>
             <article className="rounded-lg border border-white/10 bg-[#101513] p-6">

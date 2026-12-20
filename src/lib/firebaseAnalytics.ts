@@ -111,6 +111,14 @@ export function trackPageView(pagePath: string) {
   logPageView(pagePath);
 }
 
+export function trackAppStoreClick(locale: "es" | "en", location: string) {
+  if (!analyticsEnabled || !analytics) return;
+
+  void import("firebase/analytics").then(({ logEvent }) => {
+    logEvent(analytics!, "app_store_click", { locale, location });
+  });
+}
+
 export function trackGooglePlayClick(locale: "es" | "en", location: string) {
   if (!analyticsEnabled || !analytics) return;
 

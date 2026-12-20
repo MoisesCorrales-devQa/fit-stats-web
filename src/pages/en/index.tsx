@@ -1,15 +1,23 @@
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
-import { trackGooglePlayClick as logGooglePlayClick } from "@/lib/firebaseAnalytics";
+import { trackAppStoreClick as logAppStoreClick, trackGooglePlayClick as logGooglePlayClick } from "@/lib/firebaseAnalytics";
 import HeroMeshGlow from "@/components/HeroMeshGlow";
 
 const siteUrl = "https://www.fitstats.es";
 const playStoreUrl =
   "https://play.google.com/store/apps/details?id=com.MCBsoftware.fitStats&hl=en&utm_source=fitstats_en&utm_medium=landing&utm_campaign=international_launch";
 
-function trackGooglePlayClick(location: "header" | "hero" | "download_section" | "footer") {
+const appStoreUrl = "https://apps.apple.com/app/id6817368286";
+
+type StoreLinkLocation = "hero" | "download_section" | "footer";
+
+function trackGooglePlayClick(location: StoreLinkLocation) {
   logGooglePlayClick("en", location);
+}
+
+function trackAppStoreClick(location: StoreLinkLocation) {
+  logAppStoreClick("en", location);
 }
 const googleGroupUrl = "https://groups.google.com/g/fitstats-testing";
 
@@ -40,7 +48,7 @@ export default function EnglishLanding() {
         <title>FitStats | Track your body and strength progress together</title>
         <meta
           name="description"
-          content="FitStats is an Android fitness tracker for weight, body measurements, body composition, steps and strength-training performance."
+          content="FitStats is a fitness tracker for Android and iPhone for weight, body measurements, body composition, steps and strength-training performance."
         />
         <link rel="canonical" href={`${siteUrl}/en/`} />
         <link rel="alternate" hrefLang="es" href={`${siteUrl}/`} />
@@ -49,7 +57,7 @@ export default function EnglishLanding() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${siteUrl}/en/`} />
         <meta property="og:title" content="FitStats | More than a workout tracker" />
-        <meta property="og:description" content="Track how your body changes and how your strength performance develops in one Android app." />
+        <meta property="og:description" content="Track how your body changes and how your strength performance develops in one app, on Android and iPhone." />
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="FitStats | More than a workout tracker" />
         <meta name="twitter:description" content="Track body changes, activity and strength performance together." />
@@ -60,10 +68,10 @@ export default function EnglishLanding() {
               "@context": "https://schema.org",
               "@type": "MobileApplication",
               name: "FitStats",
-              operatingSystem: "Android",
+              operatingSystem: "Android, iOS",
               applicationCategory: "HealthApplication",
-              description: "Android app for tracking body changes, activity and strength-training performance.",
-              installUrl: playStoreUrl,
+              description: "Android and iPhone app for tracking body changes, activity and strength-training performance.",
+              installUrl: [playStoreUrl, appStoreUrl],
               url: `${siteUrl}/en/`,
             }),
           }}
@@ -81,7 +89,7 @@ export default function EnglishLanding() {
               <a href="#features" className="hover:text-emerald-200">Features</a>
               <Link href="/en/privacy/" className="hover:text-emerald-200">Privacy</Link>
               <Link href="/" hrefLang="es" className="rounded-lg border border-white/15 px-3 py-2 hover:border-emerald-400/50 hover:text-emerald-200" aria-label="Ver FitStats en español">ES</Link>
-              <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGooglePlayClick("header")} className="rounded-lg bg-emerald-400 px-4 py-2 font-bold text-[#07110d] transition hover:bg-emerald-300">Download</a>
+              <a href="#download" className="rounded-lg bg-emerald-400 px-4 py-2 font-bold text-[#07110d] transition hover:bg-emerald-300">Download</a>
             </div>
           </nav>
 
@@ -89,11 +97,12 @@ export default function EnglishLanding() {
             <div className="hero-glow pointer-events-none absolute -right-32 top-0 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" />
             <div className="hero-grid relative grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:items-center">
               <div className="hero-copy">
-                <p className="mb-5 inline-flex rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-200">Available for Android on Google Play</p>
+                <p className="mb-5 inline-flex rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-200">Available on Google Play and the App Store</p>
                 <h1 className="max-w-4xl text-4xl font-black leading-tight tracking-tight text-white sm:text-6xl">All your progress. Not just your workouts.</h1>
                 <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">Track your body and your training in one place to understand whether you are actually making progress.</p>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                   <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGooglePlayClick("hero")} className="rounded-lg bg-emerald-400 px-6 py-3 text-center font-bold text-[#07110d] transition hover:bg-emerald-300">Get it on Google Play</a>
+                  <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackAppStoreClick("hero")} className="rounded-lg bg-emerald-400 px-6 py-3 text-center font-bold text-[#07110d] transition hover:bg-emerald-300">Download on the App Store</a>
                   <a href="#features" className="rounded-lg border border-emerald-400/40 px-6 py-3 text-center font-bold text-emerald-200 transition hover:border-emerald-300 hover:bg-emerald-400/10">Explore features</a>
                 </div>
               </div>
@@ -168,7 +177,7 @@ export default function EnglishLanding() {
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-300">Privacy and control</p>
               <h2 className="mt-4 text-3xl font-black text-white">Your records remain yours</h2>
-              <p className="mt-4 max-w-3xl leading-8 text-slate-300">Core progress records are stored primarily on your device. Health Connect access for steps is optional, and external services may process the technical data required to distribute or support the app.</p>
+              <p className="mt-4 max-w-3xl leading-8 text-slate-300">Core progress records are stored primarily on your device. On Android, Health Connect access for steps is optional, and external services may process the technical data required to distribute or support the app.</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
               <Link href="/en/privacy/" className="rounded-lg border border-emerald-400/40 px-5 py-3 text-center font-bold text-emerald-200 hover:bg-emerald-400/10">Privacy policy</Link>
@@ -176,17 +185,20 @@ export default function EnglishLanding() {
             </div>
           </section>
 
-          <section className="grid gap-6 border-t border-emerald-400/20 py-12 lg:grid-cols-[1fr_auto] lg:items-center" data-reveal>
+          <section id="download" className="grid gap-6 border-t border-emerald-400/20 py-12 lg:grid-cols-[1fr_auto] lg:items-center" data-reveal>
             <div>
-              <h2 className="text-3xl font-black text-white">Download FitStats on Google Play</h2>
-              <p className="mt-3 max-w-2xl leading-8 text-slate-300">Start tracking your body, activity and strength-training progress in one Android app.</p>
+              <h2 className="text-3xl font-black text-white">Download FitStats on Google Play or the App Store</h2>
+              <p className="mt-3 max-w-2xl leading-8 text-slate-300">Start tracking your body, activity and strength-training progress in one app, on Android or iPhone.</p>
             </div>
-            <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGooglePlayClick("download_section")} className="rounded-lg bg-emerald-400 px-6 py-3 text-center font-bold text-[#07110d] transition hover:bg-emerald-300">Get it on Google Play</a>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGooglePlayClick("download_section")} className="rounded-lg bg-emerald-400 px-6 py-3 text-center font-bold text-[#07110d] transition hover:bg-emerald-300">Get it on Google Play</a>
+              <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackAppStoreClick("download_section")} className="rounded-lg bg-emerald-400 px-6 py-3 text-center font-bold text-[#07110d] transition hover:bg-emerald-300">Download on the App Store</a>
+            </div>
           </section>
 
           <section className="border-t border-emerald-400/20 py-10 text-sm text-slate-300" data-reveal>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              <p><strong className="text-white">Android:</strong> available on Google Play.</p>
+              <p><strong className="text-white">Android and iPhone:</strong> available on Google Play and the App Store.</p>
               <p><strong className="text-white">Local-first:</strong> core records primarily stay on your device.</p>
               <p><strong className="text-white">No social feed:</strong> focus on your own progress.</p>
               <p><strong className="text-white">Portable:</strong> export data for your own use.</p>
@@ -204,6 +216,7 @@ export default function EnglishLanding() {
               <p className="font-bold text-white">Fit<span className="text-emerald-300">Stats</span></p>
               <nav className="flex flex-wrap gap-x-5 gap-y-3">
                 <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGooglePlayClick("footer")} className="hover:text-emerald-200">Google Play</a>
+                <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackAppStoreClick("footer")} className="hover:text-emerald-200">App Store</a>
                 <Link href="/en/privacy/" className="hover:text-emerald-200">Privacy</Link>
                 <Link href="/en/delete-data/" className="hover:text-emerald-200">Delete data</Link>
                 <a href="mailto:fitstats.support@gmail.com" className="hover:text-emerald-200">Support</a>

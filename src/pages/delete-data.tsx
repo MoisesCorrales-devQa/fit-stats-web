@@ -6,8 +6,8 @@ const contactEmail = "fitstats.support@gmail.com";
 const deletionSteps = [
   "Abre la app FitStats en tu dispositivo.",
   "Si la app ofrece una opción de borrado de registros, úsala y confirma la acción.",
-  "Para eliminar los datos locales, desinstala FitStats desde Android.",
-  "Desde los ajustes del sistema, revisa y revoca los permisos de actividad física o Health Connect si los concediste.",
+  "Para eliminar los datos locales, desinstala FitStats de tu Android o iPhone.",
+  "Desde los ajustes del sistema, revisa y revoca los permisos de actividad física o, en Android, de Health Connect si los concediste.",
   "Si exportaste un archivo CSV, elimínalo manualmente de la ubicación donde lo guardaste o compartiste.",
 ];
 
@@ -27,18 +27,18 @@ export default function DeleteData() {
         <title>Eliminación de Datos | FitStats</title>
         <meta
           name="description"
-          content="Información para eliminar los datos locales de FitStats y gestionar permisos en Android."
+          content="Información para eliminar los datos locales de FitStats y gestionar permisos en Android e iPhone."
         />
         <link rel="canonical" href="https://www.fitstats.es/delete-data/" />
         <link rel="alternate" hrefLang="es" href="https://www.fitstats.es/delete-data/" />
         <link rel="alternate" hrefLang="en" href="https://www.fitstats.es/en/delete-data/" />
         <link rel="alternate" hrefLang="x-default" href="https://www.fitstats.es/delete-data/" />
         <meta property="og:title" content="Eliminación de Datos | FitStats" />
-        <meta property="og:description" content="Información para eliminar los datos locales de FitStats y gestionar permisos en Android." />
+        <meta property="og:description" content="Información para eliminar los datos locales de FitStats y gestionar permisos en Android e iPhone." />
         <meta property="og:url" content="https://www.fitstats.es/delete-data/" />
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Eliminación de Datos | FitStats" />
-        <meta name="twitter:description" content="Información para eliminar los datos locales de FitStats y gestionar permisos en Android." />
+        <meta name="twitter:description" content="Información para eliminar los datos locales de FitStats y gestionar permisos en Android e iPhone." />
       </Head>
 
       <main className="min-h-screen bg-[#07110d] px-5 py-12 text-slate-100 sm:px-8 lg:px-12">
@@ -88,7 +88,7 @@ export default function DeleteData() {
           <div className="mb-8 rounded-lg border border-emerald-400/20 bg-[#0d1b16] p-6 text-base leading-8 text-slate-200 shadow-2xl shadow-black/20">
             <p>
               Esta página explica cómo borrar los datos guardados por FitStats
-              desde el dispositivo Android. FitStats almacena los datos
+              desde tu dispositivo Android o iPhone. FitStats almacena los datos
               principalmente de forma local, por lo que el
               usuario mantiene el control directo sobre sus registros.
             </p>
