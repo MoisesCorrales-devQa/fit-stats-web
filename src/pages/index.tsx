@@ -6,7 +6,7 @@ import HeroMeshGlow from "@/components/HeroMeshGlow";
 
 const siteUrl = "https://www.fitstats.es";
 const playStoreUrl =
-  "https://play.google.com/store/apps/details?id=com.MCBsoftware.fitStats&utm_source=fitstats_es&utm_medium=landing&utm_campaign=public_launch";
+  "https://play.google.com/store/apps/details?id=com.MCBsoftware.fitStats&referrer=utm_source%3Dfitstats_es%26utm_medium%3Dlanding%26utm_campaign%3Dpublic_launch";
 
 const appStoreUrl = "https://apps.apple.com/es/app/id6817368286";
 
